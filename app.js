@@ -21,7 +21,7 @@
       const img = new Image();
       img.decoding = "async";
       img.src = src(i);
-      img.onload = () => { if (Math.round(atual) === i || desenhado === -1) desenhar(i, true); };
+      img.onload = () => { if (Math.abs(atual - i) < 1.5 || desenhado === -1) desenhar(atual, true); };
       return (quadros[i] = img);
     };
 
@@ -49,18 +49,30 @@
       canvas.width = Math.round(canvas.clientWidth * dpr);
       canvas.height = Math.round(canvas.clientHeight * dpr);
       desenhado = -1;
-      desenhar(Math.round(atual), true);
+      desenhar(atual, true);
     };
 
-    function desenhar(i, forcar) {
-      const j = maisProximo(i);
-      if (j < 0 || (j === desenhado && !forcar)) return;
-      const img = quadros[j];
+    const pintar = (img, alfa) => {
       const cw = canvas.width, ch = canvas.height;
       const escala = Math.max(cw / img.naturalWidth, ch / img.naturalHeight); // "cover"
       const w = img.naturalWidth * escala, h = img.naturalHeight * escala;
+      ctx.globalAlpha = alfa;
       ctx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
-      desenhado = j;
+      ctx.globalAlpha = 1;
+    };
+
+    // pos pode ser fracionário: funde o quadro com o seguinte (por isso bastam 81 quadros)
+    function desenhar(pos, forcar) {
+      pos = Math.round(Math.min(total - 1, Math.max(0, pos)) * 20) / 20;
+      const i = Math.floor(pos), f = pos - i;
+      const j = maisProximo(i);
+      if (j < 0) return;
+      const misturar = j === i && f > 0 && pronto(i + 1);
+      const chave = misturar ? pos : j;
+      if (chave === desenhado && !forcar) return;
+      pintar(quadros[j], 1);
+      if (misturar) pintar(quadros[i + 1], f);
+      desenhado = chave;
     }
 
     const progresso = () => {
@@ -81,7 +93,7 @@
       alvo = progresso() * (total - 1);
       atual += (alvo - atual) * 0.18; // suaviza: sensação de filme, não de slide
       if (Math.abs(alvo - atual) < 0.05) atual = alvo;
-      desenhar(Math.round(atual));
+      desenhar(atual);
       atualizarMomentos(atual / (total - 1));
       requestAnimationFrame(quadro);
     };

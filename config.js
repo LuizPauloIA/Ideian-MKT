@@ -16,8 +16,9 @@ window.SITE = {
   },
 
   frames: {
-    total: 160,
-    desktop: "assets/frames/desktop/f_{n}.jpg",
-    mobile: "assets/frames/mobile/f_{n}.jpg",
+    // 81 quadros em WebP (1 a cada 2 dos 160 originais + o último); o app.js funde um quadro no outro
+    total: 81,
+    desktop: "assets/frames-webp/desktop/f_{n}.webp",
+    mobile: "assets/frames-webp/mobile/f_{n}.webp",
   },
 };

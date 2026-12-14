@@ -1,0 +1,141 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   EFEITOS DE ROLAGEM · Ideian
+   1 Fio condutor · 2 Frase que acende · 3 Como funciona fixa
+   4 Rótulos que decodificam · 5 Cards com brilho e ícones
+   6 Painéis com números · 7 Acabamento (rolagem suave, magnético, brilho no form)
+   Para desligar tudo: remova efeitos.css, efeitos.js e o Lenis do index.html.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Rolagem suave (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+
+/* As artes passam a ficar atrás do fio (o fio fica atrás dos painéis) */
+.secao { isolation: auto; }
+
+/* ── 1. Fio condutor ───────────────────────────────────────────────────── */
+#fio { position: absolute; top: 0; left: 0; width: 100%; height: 0; z-index: 0; pointer-events: none; overflow: visible; }
+.painel.revelar { transition: opacity .6s var(--ease), transform .6s var(--ease), border-color .7s, box-shadow .7s; }
+.painel.lit {
+  border-color: color-mix(in srgb, var(--acento) 42%, transparent);
+  box-shadow: 0 0 70px -24px color-mix(in srgb, var(--acento) 45%, transparent);
+}
+
+/* ── 2. Frase que acende ───────────────────────────────────────────────── */
+.secao-frase { position: relative; padding: 24vh var(--gutter); }
+.frase {
+  max-width: var(--largura); margin: 0 auto;
+  font: 400 clamp(38px, 7.2vw, 112px)/1.02 var(--fonte-titulo); letter-spacing: -.035em;
+  color: var(--texto); text-wrap: balance;
+}
+.frase span { opacity: .14; }
+.frase .k { color: var(--acento); }
+
+/* ── 3. Como funciona fixa ─────────────────────────────────────────────── */
+.processo-fixo { position: relative; height: 340vh; }
+.fixa-palco { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; padding: 84px var(--gutter) 24px; overflow: hidden; }
+.fixa-grade { width: 100%; max-width: var(--largura); margin: 0 auto; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 560px); gap: clamp(24px, 5vw, 72px); align-items: center; justify-content: space-between; }
+.cadeia { width: 100%; max-height: 72svh; overflow: visible; }
+.cadeia .trilho { fill: none; stroke: rgb(255 255 255 / .08); stroke-width: 2; stroke-dasharray: 3 7; }
+.cadeia .g { fill: none; stroke: var(--acento); stroke-width: 14; stroke-opacity: .16; stroke-linecap: round; }
+.cadeia .c { fill: none; stroke: var(--acento); stroke-width: 3; stroke-linecap: round; }
+.cadeia .g, .cadeia .c { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.no .halo { fill: var(--acento); opacity: 0; transition: opacity .5s; }
+.no .anel { fill: #0c0e11; stroke: #2b3037; stroke-width: 3; transition: stroke .4s; }
+.no .miolo { fill: #1b1f25; transition: fill .4s; }
+.no.on .halo { opacity: .18; } .no.on .anel { stroke: var(--acento); } .no.on .miolo { fill: var(--acento); }
+#processo .passos li { opacity: .32; transform: none; transition: opacity .45s var(--ease), transform .45s var(--ease); }
+#processo .passos li::before { color: var(--texto-suave); transition: color .3s; }
+#processo .passos li.feito { opacity: .62; }
+#processo .passos li.on { opacity: 1; transform: translateX(8px); }
+#processo .passos li.on::before { color: var(--acento); }
+.barra { height: 2px; background: var(--linha); margin-top: 28px; border-radius: 2px; overflow: hidden; }
+.barra i { display: block; height: 100%; width: 0; background: var(--acento); }
+@media (max-width: 860px) {
+  .processo-fixo { height: 300vh; }
+  .fixa-grade { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .cadeia { max-height: 30svh; }
+  #processo .painel { padding: 22px; }
+  #processo h2 { font-size: 30px; }
+  #processo .passos { gap: 12px; }
+  #processo .passos li:not(.on) span { display: none; }
+}
+
+/* ── 4. Rótulos que decodificam ────────────────────────────────────────── */
+.rotulo { white-space: pre; }
+
+/* ── 5. Cards: brilho que segue o cursor + ícones animados ─────────────── */
+.spot::before, .spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; }
+.spot::before { z-index: -1; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--acento) 9%, transparent), transparent 60%); }
+.spot::after {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--acento) 85%, transparent), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .spot:hover::before, .spot:hover::after { opacity: 1; }
+  .cartao.tilt.visto:hover { transition: opacity .6s var(--ease), transform .18s ease-out, border-color .2s, box-shadow .7s; }
+}
+.ic { width: 52px; height: 52px; margin-bottom: 20px; display: block; overflow: visible; }
+.ic * { fill: none; stroke: var(--acento); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic .f { fill: var(--acento); stroke: none; }
+.ic .dim { stroke: #3a4048; }
+.vivo .ic .b { animation: ic-cresce .9s cubic-bezier(.2, .8, .2, 1) both; transform-box: fill-box; transform-origin: bottom; }
+.vivo .ic .b:nth-child(2) { animation-delay: .12s; } .vivo .ic .b:nth-child(3) { animation-delay: .24s; }
+.vivo .ic .digita { animation: ic-digita 1.4s steps(12) both; }
+.vivo .ic .cursor { animation: ic-pisca .8s step-end infinite; }
+.vivo .ic .carga { animation: ic-carrega 1.4s ease-out both; }
+.vivo .ic .p { animation: ic-aparece .5s ease-out both; transform-box: fill-box; transform-origin: center; }
+.vivo .ic .p:nth-of-type(2) { animation-delay: .18s; } .vivo .ic .p:nth-of-type(3) { animation-delay: .36s; }
+.vivo .ic .onda { animation: ic-onda 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ic-cresce { from { transform: scaleY(0); } }
+@keyframes ic-digita { from { stroke-dasharray: 0 40; } to { stroke-dasharray: 24 40; } }
+@keyframes ic-pisca { 50% { opacity: 0; } }
+@keyframes ic-carrega { from { stroke-dasharray: 0 40; } to { stroke-dasharray: 36 40; } }
+@keyframes ic-aparece { from { transform: scale(0); opacity: 0; } }
+@keyframes ic-onda { from { transform: scale(.7); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+
+/* ── 6. Painéis com números (Quem somos) ───────────────────────────────── */
+.hud-grupo { position: relative; justify-self: end; align-self: center; width: min(460px, calc(100% - 56px)); height: 440px; }
+.hud {
+  position: absolute; min-width: 180px; padding: 14px 18px; border-radius: 16px;
+  background: rgb(10 12 15 / .66); border: 1px solid color-mix(in srgb, var(--acento) 24%, transparent);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 18px 50px -20px rgb(0 0 0 / .7);
+  opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease), transform .8s var(--ease);
+  animation: hud-flutua 6s ease-in-out infinite;
+}
+.hud-grupo.vivo .hud { opacity: 1; transform: none; }
+.hud-grupo.vivo .hud:nth-child(2) { transition-delay: .15s; } .hud-grupo.vivo .hud:nth-child(3) { transition-delay: .3s; }
+.hud small { display: block; font-size: 12px; color: var(--texto-suave); }
+.hud strong { font: 500 30px/1.15 var(--fonte-titulo); color: var(--texto); font-variant-numeric: tabular-nums; }
+.hud em { font-style: normal; font-size: 13px; color: var(--acento); margin-left: 6px; }
+.hud svg { display: block; width: 100%; height: 30px; margin-top: 6px; }
+.hud svg path { fill: none; stroke: var(--acento); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s .3s ease-out; }
+.hud-grupo.vivo .hud svg path { stroke-dashoffset: 0; }
+.hud--1 { top: 4%; left: 0; } .hud--2 { top: 36%; right: 0; animation-delay: -2s; } .hud--3 { bottom: 12%; left: 10%; animation-delay: -4s; }
+.hud-nota { position: absolute; right: 0; bottom: -6px; margin: 0; font-size: 12px; color: var(--texto-suave); opacity: .75; }
+@keyframes hud-flutua { 50% { translate: 0 -8px; } }
+@media (max-width: 860px) {
+  .hud-grupo { justify-self: stretch; width: 100%; height: 330px; margin-top: 20px; }
+  .hud { min-width: 150px; padding: 10px 14px; } .hud strong { font-size: 24px; }
+  .hud--1 { left: 0; } .hud--2 { right: 0; top: 34%; } .hud--3 { left: 6%; bottom: 14%; }
+}
+
+/* ── 7. Acabamento: botões magnéticos, brilho no formulário, chegada do fio ─ */
+.mag { will-change: transform; }
+.painel--form { overflow: hidden; }
+.blob { position: absolute; left: 0; top: 0; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .6s;
+  background: radial-gradient(circle, color-mix(in srgb, var(--acento) 16%, transparent), transparent 62%); }
+.suave-on .blob { opacity: 1; }
+.botao.chegou { box-shadow: 0 0 0 6px color-mix(in srgb, var(--acento) 14%, transparent), 0 0 50px color-mix(in srgb, var(--acento) 55%, transparent); animation: chegou 1.8s ease-in-out infinite; }
+@keyframes chegou { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--acento) 6%, transparent), 0 0 70px color-mix(in srgb, var(--acento) 35%, transparent); } }
+
+/* Movimento reduzido: tudo aparece pronto, sem animação nem seção fixa */
+@media (prefers-reduced-motion: reduce) {
+  .processo-fixo { height: auto; }
+  .fixa-palco { position: static; height: auto; padding: 14vh var(--gutter); }
+  .hud { opacity: 1; transform: none; }
+}

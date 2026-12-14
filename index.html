@@ -12,10 +12,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/frames/desktop/f_0001.jpg">
-  <link rel="stylesheet" href="estilo.css?v=13">
+  <link rel="preload" as="image" type="image/webp" href="assets/frames-webp/desktop/f_0001.webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" type="image/webp" href="assets/frames-webp/mobile/f_0001.webp" media="(max-width: 760px)">
+  <link rel="stylesheet" href="estilo.css?v=14">
+  <link rel="stylesheet" href="efeitos.css?v=1">
 </head>
 <body>
+
+<svg id="fio" aria-hidden="true"></svg>
 
 <header class="topo">
   <a href="#inicio" class="marca" aria-label="Ideian">
@@ -26,7 +30,7 @@
     <a href="#sobre">Sobre</a>
     <a href="#servicos">Serviços</a>
     <a href="#processo">Como funciona</a>
-    <a href="#contato" class="menu-cta"><span class="menu-cta-dot" aria-hidden="true"></span>Fale conosco</a>
+    <a href="#contato" class="menu-cta mag"><span class="menu-cta-dot" aria-hidden="true"></span>Fale conosco</a>
   </nav>
 </header>
 
@@ -52,7 +56,7 @@
       <div class="momento momento--centro" data-de="0.72" data-ate="1">
         <div class="painel painel--vidro">
           <p class="destaque">Métrica que não paga a conta, a gente não cobra de você.</p>
-          <a href="#contato" class="botao">Falar com a Ideian</a>
+          <a href="#contato" class="botao mag">Falar com a Ideian</a>
         </div>
       </div>
 
@@ -70,53 +74,86 @@
         <p>A Ideian nasceu para um marketing que se prova em venda, não em curtida. Usamos ferramentas de dados e automação para enxergar onde está o dinheiro do seu negócio — e por onde ele está escapando.</p>
         <p>Por trás das ferramentas tem gente acompanhando a sua conta de perto, todo dia. Você fala com quem conhece o seu negócio, não com um robô de atendimento.</p>
       </div>
+
+      <!-- PAINÉIS COM NÚMEROS: valores ILUSTRATIVOS. Troque data-de / data-ate e o texto pelos resultados reais. -->
+      <div class="hud-grupo" id="hud" aria-label="Exemplo ilustrativo do painel de resultados">
+        <div class="hud hud--1"><small>Custo por venda</small><strong data-de="64" data-ate="38" data-pre="R$ ">R$ 38</strong><em>↓ 41%</em><svg viewBox="0 0 160 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 4 L30 8 L55 6 L80 14 L105 17 L130 24 L160 27"/></svg></div>
+        <div class="hud hud--2"><small>Retorno do anúncio</small><strong data-de="1.8" data-ate="4.6" data-pos="x" data-dec="1">4,6x</strong><em>↑</em><svg viewBox="0 0 160 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 27 L25 24 L50 25 L75 18 L100 14 L130 8 L160 3"/></svg></div>
+        <div class="hud hud--3"><small>Contatos no mês</small><strong data-de="0" data-ate="212">212</strong><em>+ 87</em></div>
+        <p class="hud-nota">Exemplo ilustrativo do painel que você acompanha com a gente</p>
+      </div>
     </div>
+  </section>
+
+  <!-- FRASE QUE ACENDE: cada palavra acende com a rolagem -->
+  <section id="frase" class="secao-frase">
+    <p class="frase"><span>Marketing</span> <span>que</span> <span>se</span> <span>prova</span> <span>em</span> <span class="k">venda,</span> <span>não</span> <span>em</span> <span>curtida.</span></p>
   </section>
 
   <!-- SERVIÇOS: imagem de fundo dissolvida, cartões por cima -->
   <section id="servicos" class="secao secao--larga">
     <img class="arte arte--fundo" src="assets/img/servicos.jpg" alt="" loading="lazy">
-    <div class="painel painel--cabecalho revelar">
+    <div class="painel painel--cabecalho revelar spot">
       <span class="rotulo">02 · O que fazemos</span>
       <h2>Marketing que cabe no seu caixa</h2>
     </div>
     <div class="cartoes">
-      <article class="painel cartao revelar">
+      <article class="painel cartao revelar spot tilt">
+        <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><g><rect class="b f" x="8" y="30" width="8" height="14" rx="2"/><rect class="b f" x="22" y="20" width="8" height="24" rx="2"/><rect class="b f" x="36" y="9" width="8" height="35" rx="2"/></g><path class="dim" d="M4 46 H48"/></svg>
         <h3>Tráfego Pago</h3>
         <p>Campanhas no Google, Meta e TikTok com verba controlada e foco em custo por venda — não em alcance.</p>
       </article>
-      <article class="painel cartao revelar">
+      <article class="painel cartao revelar spot tilt">
+        <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect class="dim" x="3" y="14" width="46" height="18" rx="9"/><path class="digita" d="M12 23 H36" stroke-dasharray="0 40"/><path class="cursor" d="M39 18 V28"/></svg>
         <h3>SEO</h3>
         <p>Seu site encontrado no Google por quem já procura o que você vende, sem depender só de anúncio.</p>
       </article>
-      <article class="painel cartao revelar">
+      <article class="painel cartao revelar spot tilt">
+        <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect class="dim" x="4" y="8" width="44" height="36" rx="5"/><path class="dim" d="M4 17 H48"/><path class="carga" d="M10 30 H46" stroke-dasharray="0 40"/></svg>
         <h3>Sites e Landing Pages</h3>
         <p>Páginas rápidas, feitas para carregar em segundos e gerar contato — não só visita.</p>
       </article>
-      <article class="painel cartao revelar">
+      <article class="painel cartao revelar spot tilt">
+        <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect class="p f" x="4" y="16" width="12" height="20" rx="3"/><rect class="p f" x="20" y="16" width="12" height="20" rx="3"/><rect class="p f" x="36" y="16" width="12" height="20" rx="3"/></svg>
         <h3>Mídias Sociais</h3>
         <p>Gestão de Instagram, TikTok e das redes que fazem sentido pro seu público, com calendário e constância.</p>
       </article>
-      <article class="painel cartao revelar">
+      <article class="painel cartao revelar spot tilt">
+        <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle class="onda" cx="26" cy="26" r="20"/><circle cx="26" cy="26" r="18"/><path class="f" d="M22 18 L35 26 L22 34 Z"/></svg>
         <h3>Criação de Conteúdo</h3>
         <p>Vídeos, posts e textos pensados para a marca, prontos para postar e para anunciar.</p>
       </article>
     </div>
   </section>
 
-  <!-- PROCESSO: imagem fundida à esquerda, passos à direita -->
-  <section id="processo" class="secao">
-    <img class="arte arte--esquerda" src="assets/img/processo.jpg" alt="" loading="lazy">
-    <div class="secao-grade secao-grade--direita">
-      <div class="painel revelar">
-        <span class="rotulo">03 · Como funciona</span>
-        <h2>Como a gente trabalha</h2>
-        <ol class="passos">
+  <!-- COMO FUNCIONA: a seção fica fixa enquanto a corrente se desenha e cada etapa acende -->
+  <section id="processo" class="processo-fixo">
+    <div class="fixa-palco">
+      <div class="fixa-grade">
+        <svg class="cadeia" viewBox="0 0 400 650" aria-hidden="true">
+          <path class="trilho" d="M300 70 C290 160 250 180 230 250 C210 320 170 350 150 420 C130 490 95 520 90 580"/>
+          <path class="g" pathLength="1" d="M300 70 C290 160 250 180 230 250"/>
+          <path class="g" pathLength="1" d="M230 250 C210 320 170 350 150 420"/>
+          <path class="g" pathLength="1" d="M150 420 C130 490 95 520 90 580"/>
+          <path class="c" pathLength="1" d="M300 70 C290 160 250 180 230 250"/>
+          <path class="c" pathLength="1" d="M230 250 C210 320 170 350 150 420"/>
+          <path class="c" pathLength="1" d="M150 420 C130 490 95 520 90 580"/>
+          <g class="no" transform="translate(300 70)"><circle class="halo" r="40"/><circle class="anel" r="24"/><circle class="miolo" r="10"/></g>
+          <g class="no" transform="translate(230 250)"><circle class="halo" r="40"/><circle class="anel" r="24"/><circle class="miolo" r="10"/></g>
+          <g class="no" transform="translate(150 420)"><circle class="halo" r="40"/><circle class="anel" r="24"/><circle class="miolo" r="10"/></g>
+          <g class="no" transform="translate(90 580)"><circle class="halo" r="40"/><circle class="anel" r="24"/><circle class="miolo" r="10"/></g>
+        </svg>
+        <div class="painel spot">
+          <span class="rotulo">03 · Como funciona</span>
+          <h2>Como a gente trabalha</h2>
+          <ol class="passos">
           <li><strong>Diagnóstico</strong><span>Olhamos números, site e concorrentes antes de prometer qualquer coisa.</span></li>
           <li><strong>Estratégia</strong><span>Um plano com meta clara e verba certa para cada canal.</span></li>
           <li><strong>Execução</strong><span>Campanhas, conteúdo e site no ar, com acompanhamento de perto.</span></li>
           <li><strong>Otimização</strong><span>Ajuste mensal do que deu certo, corte do que não pagou, e relatório direto.</span></li>
         </ol>
+          <div class="barra" aria-hidden="true"><i></i></div>
+        </div>
       </div>
     </div>
   </section>
@@ -125,6 +162,7 @@
   <section id="contato" class="secao secao--contato">
     <img class="arte arte--fundo arte--suave" src="assets/img/contato.jpg" alt="" loading="lazy">
     <div class="painel painel--form revelar">
+      <div class="blob" aria-hidden="true"></div>
       <span class="rotulo">04 · Fale conosco</span>
       <h2>Vamos conversar sobre a sua empresa</h2>
       <p>Conte o que você vende e aonde quer chegar. A gente responde rápido e sem compromisso.</p>
@@ -146,7 +184,7 @@
           <textarea id="f-msg" name="mensagem" rows="4"></textarea>
         </div>
         <input type="text" name="_honey" class="pote" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" class="botao campo--inteiro">Enviar</button>
+        <button type="submit" class="botao campo--inteiro mag">Enviar</button>
         <p class="form-status campo--inteiro" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -184,7 +222,9 @@
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
 </a>
 
-<script src="config.js"></script>
-<script src="app.js?v=5"></script>
+<script src="config.js?v=2"></script>
+<script src="app.js?v=6"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.min.js" defer></script>
+<script src="efeitos.js?v=1" defer></script>
 </body>
 </html>
