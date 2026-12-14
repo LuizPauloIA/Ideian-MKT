@@ -44,7 +44,7 @@
     rotas.forEach((rota, n) => {
       const pts = rota.map(([sel, fx, fy, modo, dx = 0]) => {
         const r = naPagina($(sel));
-        const x = cel && modo === "lado" ? 8 : r.left + fx * r.w + (cel ? 0 : dx);
+        const x = cel && modo === "lado" ? innerWidth * (0.5 + (fx - 0.5) * 0.5) : r.left + fx * r.w + (cel ? 0 : dx);
         return [x, r.top + fy * r.h];
       });
       let d = `M${pts[0][0]},${pts[0][1]}`;
