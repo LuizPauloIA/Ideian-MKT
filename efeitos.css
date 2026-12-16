@@ -52,14 +52,23 @@ html.lenis, html.lenis body { height: auto; }
 #processo .passos li.on::before { color: var(--acento); }
 .barra { height: 2px; background: var(--linha); margin-top: 28px; border-radius: 2px; overflow: hidden; }
 .barra i { display: block; height: 100%; width: 0; background: var(--acento); }
+@media (max-width: 860px), (min-width: 861px) and (max-height: 760px) {
+  /* Desafixa: a secao flui normal e o quadro aparece inteiro (nao corta no fundo) */
+  .processo-fixo { height: auto; }
+  .fixa-palco { position: static; height: auto; min-height: 0; padding: 14vh var(--gutter); overflow: visible; }
+  /* Em modo fluido, mostra a cadeia inteira e todos os passos legiveis */
+  .cadeia .g, .cadeia .c { stroke-dashoffset: 0; }
+  .no .halo { opacity: .18; } .no .anel { stroke: var(--acento); } .no .miolo { fill: var(--acento); }
+  #processo .passos li { opacity: 1; transform: none; }
+  #processo .passos li::before { color: var(--acento); }
+  .barra i { width: 100%; }
+}
 @media (max-width: 860px) {
-  .processo-fixo { height: 300vh; }
-  .fixa-grade { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .cadeia { max-height: 46svh; }
+  .fixa-grade { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .cadeia { max-height: 44svh; margin: 0 auto; }
   #processo .painel { padding: 22px; }
   #processo h2 { font-size: 30px; }
-  #processo .passos { gap: 12px; }
-  #processo .passos li:not(.on) span { display: none; }
+  #processo .passos { gap: 14px; }
 }
 
 /* ── 4. Rótulos que decodificam ────────────────────────────────────────── */
