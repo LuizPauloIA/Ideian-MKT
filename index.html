@@ -15,7 +15,7 @@
   <link rel="preload" as="image" type="image/webp" href="assets/frames-webp/desktop/f_0001.webp" media="(min-width: 761px)">
   <link rel="preload" as="image" type="image/webp" href="assets/frames-webp/mobile/f_0001.webp" media="(max-width: 760px)">
   <link rel="stylesheet" href="estilo.css?v=14">
-  <link rel="stylesheet" href="efeitos.css?v=3">
+  <link rel="stylesheet" href="efeitos.css?v=5">
 </head>
 <body>
 
@@ -124,37 +124,36 @@
         <p>Vídeos, posts e textos pensados para a marca, prontos para postar e para anunciar.</p>
       </article>
     </div>
+    <div class="carrossel-pontos" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
   </section>
 
   <!-- COMO FUNCIONA: a seção fica fixa enquanto a corrente se desenha e cada etapa acende -->
   <section id="processo" class="processo-fixo">
     <div class="fixa-palco">
-      <div class="fixa-grade">
-        <svg class="cadeia" viewBox="0 0 400 650" aria-hidden="true">
-          <path class="trilho" d="M300 70 C290 160 250 180 230 250 C210 320 170 350 150 420 C130 490 95 520 90 580"/>
-          <path class="g" pathLength="1" d="M300 70 C290 160 250 180 230 250"/>
-          <path class="g" pathLength="1" d="M230 250 C210 320 170 350 150 420"/>
-          <path class="g" pathLength="1" d="M150 420 C130 490 95 520 90 580"/>
-          <path class="c" pathLength="1" d="M300 70 C290 160 250 180 230 250"/>
-          <path class="c" pathLength="1" d="M230 250 C210 320 170 350 150 420"/>
-          <path class="c" pathLength="1" d="M150 420 C130 490 95 520 90 580"/>
-          <g class="no" transform="translate(300 70)"><circle class="halo" r="52"/><circle class="anel" r="32"/><circle class="miolo" r="14"/></g>
-          <g class="no" transform="translate(230 250)"><circle class="halo" r="52"/><circle class="anel" r="32"/><circle class="miolo" r="14"/></g>
-          <g class="no" transform="translate(150 420)"><circle class="halo" r="52"/><circle class="anel" r="32"/><circle class="miolo" r="14"/></g>
-          <g class="no" transform="translate(90 580)"><circle class="halo" r="52"/><circle class="anel" r="32"/><circle class="miolo" r="14"/></g>
-        </svg>
-        <div class="painel spot">
-          <span class="rotulo">03 · Como funciona</span>
-          <h2>Como a gente trabalha</h2>
-          <ol class="passos">
-          <li><strong>Diagnóstico</strong><span>Olhamos números, site e concorrentes antes de prometer qualquer coisa.</span></li>
-          <li><strong>Estratégia</strong><span>Um plano com meta clara e verba certa para cada canal.</span></li>
-          <li><strong>Execução</strong><span>Campanhas, conteúdo e site no ar, com acompanhamento de perto.</span></li>
-          <li><strong>Otimização</strong><span>Ajuste mensal do que deu certo, corte do que não pagou, e relatório direto.</span></li>
-        </ol>
-          <div class="barra" aria-hidden="true"><i></i></div>
-        </div>
+      <div class="roda-topo">
+        <span class="rotulo">03 · Como funciona</span>
+        <h2>Como a gente trabalha</h2>
       </div>
+      <div class="roda" aria-label="Etapas do processo">
+        <article class="roda-cartao painel" data-i="0">
+          <span class="roda-num">01</span>
+          <div class="roda-txt"><h3>Diagnóstico</h3><p class="roda-sub">O ponto de partida</p><p>Olhamos números, site e concorrentes antes de prometer qualquer coisa.</p></div>
+        </article>
+        <article class="roda-cartao painel" data-i="1">
+          <span class="roda-num">02</span>
+          <div class="roda-txt"><h3>Estratégia</h3><p class="roda-sub">O plano do jogo</p><p>Um plano com meta clara e verba certa para cada canal.</p></div>
+        </article>
+        <article class="roda-cartao painel" data-i="2">
+          <span class="roda-num">03</span>
+          <div class="roda-txt"><h3>Execução</h3><p class="roda-sub">Mão na massa</p><p>Campanhas, conteúdo e site no ar, com acompanhamento de perto.</p></div>
+        </article>
+        <article class="roda-cartao painel" data-i="3">
+          <span class="roda-num">04</span>
+          <div class="roda-txt"><h3>Otimização</h3><p class="roda-sub">Melhora todo mês</p><p>Ajuste mensal do que deu certo, corte do que não pagou, e relatório direto.</p></div>
+        </article>
+      </div>
+      <div class="roda-guia" aria-hidden="true"><span class="roda-ponto"></span><span class="roda-ponto"></span><span class="roda-ponto"></span><span class="roda-ponto"></span></div>
+      <p class="roda-dica" aria-hidden="true">role para avançar</p>
     </div>
   </section>
 
@@ -225,6 +224,6 @@
 <script src="config.js?v=2"></script>
 <script src="app.js?v=6"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.28/dist/lenis.min.js" defer></script>
-<script src="efeitos.js?v=2" defer></script>
+<script src="efeitos.js?v=3" defer></script>
 </body>
 </html>

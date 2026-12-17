@@ -30,8 +30,7 @@
   }) : [];
 
   const frase = $$(".frase span");
-  const nos = $$(".no"), segG = $$(".cadeia .g"), segC = $$(".cadeia .c");
-  const passos = $$("#processo .passos li"), barra = $("#processo .barra i");
+  const cartoes = $$("#processo .roda-cartao"), pontos = $$("#processo .roda-ponto");
   const botaoEnviar = $("#contato .botao");
   let acender = [], fr = null, pr = null, larguraAnterior = 0;
 
@@ -93,15 +92,18 @@
       frase.forEach((s, i) => { s.style.opacity = .14 + .86 * limitar(p * frase.length - i); });
     }
 
-    /* ── 3. Como funciona fixa ── */
-    if (pr) {
+    /* ── 3. Como funciona · roda de cards ── */
+    if (pr && cartoes.length) {
       const p = reduzir ? 1 : limitar((scrollY - pr.top) / (pr.h - vh));
-      const u = limitar(p / .9) * 3;
-      segC.forEach((s, k) => { const o = 1 - limitar(u - k); s.style.strokeDashoffset = o; segG[k].style.strokeDashoffset = o; });
-      const atual = p > .01 ? Math.min(3, Math.floor(u + .001)) : -1;
-      nos.forEach((no, k) => no.classList.toggle("on", k <= atual));
-      passos.forEach((li, k) => { li.classList.toggle("on", reduzir || k === Math.max(atual, 0)); li.classList.toggle("feito", !reduzir && k < atual); });
-      if (barra) barra.style.width = limitar(u / 3) * 100 + "%";
+      const nC = cartoes.length, posC = p * (nC - 1), ativoC = Math.round(posC);
+      cartoes.forEach((c, i) => {
+        const d = i - posC, ad = Math.min(Math.abs(d), 2.2);
+        c.style.transform = `translate(-50%, calc(-50% + ${(d * 150).toFixed(1)}px)) scale(${(1 - ad * 0.13).toFixed(3)})`;
+        c.style.opacity = (1 - ad * 0.52).toFixed(3);
+        c.style.zIndex = 100 - Math.round(ad * 12);
+        c.classList.toggle("ativo", i === ativoC);
+      });
+      pontos.forEach((pt, i) => { pt.classList.toggle("on", i === ativoC); pt.classList.toggle("feito", i < ativoC); });
     }
   }
 
@@ -211,5 +213,23 @@
       };
       new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel && !laco) laco = requestAnimationFrame(mover); }).observe(form);
     }
+  }
+
+  /* ── 8. Carrossel dos serviços (dots no mobile) ── */
+  const carrossel = $("#servicos .cartoes"), cPontos = $$("#servicos .carrossel-pontos b");
+  if (carrossel && cPontos.length) {
+    const cartoesServ = () => [...carrossel.querySelectorAll(".cartao")];
+    const marcar = () => {
+      const centro = carrossel.scrollLeft + carrossel.clientWidth / 2;
+      let idx = 0, best = Infinity;
+      cartoesServ().forEach((c, i) => { const cc = c.offsetLeft + c.offsetWidth / 2, dist = Math.abs(cc - centro); if (dist < best) { best = dist; idx = i; } });
+      cPontos.forEach((b, i) => b.classList.toggle("on", i === idx));
+    };
+    carrossel.addEventListener("scroll", () => requestAnimationFrame(marcar), { passive: true });
+    cPontos.forEach((b, i) => b.addEventListener("click", () => {
+      const c = cartoesServ()[i];
+      if (c) carrossel.scrollTo({ left: c.offsetLeft - (carrossel.clientWidth - c.offsetWidth) / 2, behavior: "smooth" });
+    }));
+    marcar();
   }
 })();
