@@ -33,7 +33,7 @@ html.lenis, html.lenis body { height: auto; }
 .frase .k { color: var(--acento); }
 
 /* ── 3. Como funciona fixa ─────────────────────────────────────────────── */
-.processo-fixo { position: relative; height: 360vh; }
+.processo-fixo { position: relative; height: 240vh; }
 .fixa-palco { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; padding: 84px var(--gutter) 32px; overflow: hidden; }
 .roda-topo { width: 100%; max-width: var(--largura); margin: 0 auto; text-align: center; flex: 0 0 auto; }
 .roda-topo h2 { margin: 0; }
